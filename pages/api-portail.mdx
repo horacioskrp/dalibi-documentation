@@ -24,11 +24,11 @@ Le portail des familles repose sur une **API REST** versionnée (`/api/v1`), aut
 | GET | `/auth/me` | Profil du principal authentifié |
 | POST | `/auth/logout` | Révoque le token courant |
 | GET | `/children` | Enfants accessibles |
-| GET | `/children/{student}/grades` | Notes d'une période |
-| GET | `/children/{student}/bulletins` | Bulletins validés |
-| GET | `/children/{student}/bulletins/{id}/pdf` | Télécharge le bulletin (PDF) |
-| GET | `/children/{student}/attendance` | Synthèse de présence |
-| GET | `/children/{student}/fees` | Scolarité, paiements et solde |
+| GET | `/children/[student]/grades` | Notes d'une période |
+| GET | `/children/[student]/bulletins` | Bulletins validés |
+| GET | `/children/[student]/bulletins/[id]/pdf` | Télécharge le bulletin (PDF) |
+| GET | `/children/[student]/attendance` | Synthèse de présence |
+| GET | `/children/[student]/fees` | Scolarité, paiements et solde |
 | GET | `/calendar` | Événements de l'année active |
 
 ## Onboarding
