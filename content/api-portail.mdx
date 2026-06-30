@@ -1,0 +1,44 @@
+---
+title: API du portail
+---
+
+# API du portail (parents & élèves)
+
+Le portail des familles repose sur une **API REST** versionnée (`/api/v1`), authentifiée par
+**token** (Laravel Sanctum).
+
+## Principaux & autorisation
+
+- Deux profils : **tuteur** (consulte ses enfants) et **élève** (ses propres données).
+- **Isolation stricte** : un tuteur qui demande un élève qui n'est pas le sien reçoit `404` ; un
+  élève qui demande un autre élève reçoit `403`.
+- Jetons en **lecture seule**.
+
+## Endpoints
+
+| Méthode | Route | Description |
+| --- | --- | --- |
+| POST | `/auth/login` | Connexion (tuteur par e-mail, élève par e-mail ou matricule) |
+| POST | `/auth/forgot-password` | Demande de réinitialisation (réponse générique) |
+| POST | `/auth/reset-password` | Définit le mot de passe via un jeton |
+| GET | `/auth/me` | Profil du principal authentifié |
+| POST | `/auth/logout` | Révoque le token courant |
+| GET | `/children` | Enfants accessibles |
+| GET | `/children/{student}/grades` | Notes d'une période |
+| GET | `/children/{student}/bulletins` | Bulletins validés |
+| GET | `/children/{student}/bulletins/{id}/pdf` | Télécharge le bulletin (PDF) |
+| GET | `/children/{student}/attendance` | Synthèse de présence |
+| GET | `/children/{student}/fees` | Scolarité, paiements et solde |
+| GET | `/calendar` | Événements de l'année active |
+
+## Onboarding
+
+- Le **secrétariat** crée le compte tuteur, le lie aux élèves et envoie une **invitation par
+  e-mail** (lien signé).
+- L'accès **élève** est activé par l'établissement (connexion par **matricule**).
+
+## Documentation interactive
+
+La spécification **OpenAPI 3.1** (`docs/api/openapi.yaml`) est fournie dans le dépôt. Un visualiseur
+**Redoc** est exposé sur `/docs/api`, **gardé par l'environnement** (404 en production, activable en
+staging via `API_DOCS_ENABLED=true`).

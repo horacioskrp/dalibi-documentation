@@ -1,0 +1,34 @@
+---
+title: Sécurité & rôles
+---
+
+# Sécurité & rôles
+
+Dalibi gère des **données scolaires sensibles** (élèves mineurs) et applique une **défense en
+profondeur**, du menu jusqu'à la base de données.
+
+## Rôles préconfigurés
+
+Cinq rôles : **Administrateur, Directeur, Enseignant, Comptable, Secrétariat**. Ils sont ajustables
+à la volée, sans toucher au code (Spatie Laravel Permission).
+
+## Permissions par module
+
+Chaque action (voir, créer, modifier, supprimer) est gouvernée par une **permission**, appliquée à
+plusieurs niveaux cohérents (menu, routes, contrôleurs, base).
+
+## Authentification
+
+- **Authentification à deux facteurs (2FA)** pour les comptes sensibles.
+- Limitation des tentatives de connexion.
+- Inscription publique désactivée.
+
+## Fichiers sensibles
+
+Photos d'élèves et pièces des dossiers sont stockées **hors du dossier public**, sur un disque privé
+`secure`, servies uniquement via des **routes authentifiées**.
+
+## Données souveraines
+
+Auto-hébergement complet sur PostgreSQL : vos données restent dans votre établissement, **sans
+dépendance propriétaire**. Sauvegardes planifiées et restauration depuis l'interface.

@@ -1,0 +1,36 @@
+---
+title: Configuration
+---
+
+# Configuration
+
+## Établissement
+
+- Support **multi-écoles** (primaire, collège, lycée).
+- Paramétrage par établissement : nom, code, devise, terme (ex. « République Togolaise »).
+- Upload du **logo** de l'école (avec prévisualisation).
+- **Années académiques** et **périodes** (trimestres / semestres).
+- **Types de classes** et niveaux configurables.
+
+## Système trimestre / semestre
+
+Le découpage est **configurable par type de classe** : un même établissement peut faire fonctionner
+le primaire en **trimestres** et le lycée en **semestres**. Le calcul des moyennes est paramétrable
+(coefficients, seuils, mentions).
+
+## Stockage des fichiers
+
+- Backend de stockage au choix depuis l'interface : **local** ou **cloud S3** (AWS S3, Cloudflare
+  R2, MinIO).
+- Bascule local ↔ cloud **sans toucher au `.env`** ni redéployer.
+- **Disque privé `secure`** pour les fichiers sensibles (photos d'élèves, pièces des dossiers),
+  servis uniquement via des routes authentifiées.
+- Credentials S3 **chiffrés au repos** (`APP_KEY`), page réservée aux administrateurs.
+
+## Sauvegardes de la base
+
+- Sauvegarde depuis l'interface (Paramètres → Sauvegardes), aux formats **JSON** et **SQL**.
+- **Planification** quotidienne ou hebdomadaire, avec **rétention** automatique.
+- **Restauration** par import d'un fichier `.json` ou `.sql` (une sauvegarde de sécurité est créée
+  avant l'opération).
+- Commande CLI : `php artisan backup:run --formats=json,sql`.

@@ -1,0 +1,59 @@
+---
+title: Installation
+---
+
+# Installation
+
+## Prérequis
+
+- **PHP 8.3+**
+- **PostgreSQL 12+**
+- **Composer**
+- **Node.js & npm**
+
+## Mise en route
+
+```bash
+# 1. Cloner le projet
+git clone https://github.com/horacioskrp/dalibi.git
+cd dalibi
+
+# 2. Installer les dépendances
+composer install
+npm install
+
+# 3. Configurer l'environnement
+cp .env.example .env
+php artisan key:generate
+```
+
+Mettre à jour le fichier `.env` avec votre base de données :
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=dalibi
+DB_USERNAME=postgres
+DB_PASSWORD=votre_mot_de_passe
+```
+
+```bash
+# 4. Base de données
+php artisan migrate
+php artisan db:seed --class=SchoolDemoSeeder   # optionnel (données de démo)
+
+# 5. Lien de stockage des fichiers (logos, etc.)
+php artisan storage:link
+
+# 6. Build des assets et lancement
+npm run build
+php artisan serve
+```
+
+L'application est accessible sur `http://localhost:8000`.
+
+## Déploiement Docker
+
+Un déploiement **Docker** est disponible pour la mise en production. Reportez-vous au dépôt pour
+le `Dockerfile` et la configuration associée.
